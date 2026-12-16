@@ -260,43 +260,41 @@
     const sorted = DATA.cities.slice().sort((a, b) => b.target - a.target);
     let showAll = false;
     const render = () => {
-      const list = showAll ? sorted : sorted.slice(0, 6);
-      grid.innerHTML = list.map(c => {
-      const sam = c.target * DATA.meta.avgCheck;
-      const somClients = Math.round(c.target * DATA.meta.somRate);
-      const som = somClients * DATA.meta.avgCheck;
-      const pct = Math.max(4, (c.target / max) * 100);
-      const riskLabel = c.pilot ? 'Пилот' : (c.risk === 'high' ? 'Высокий спрос' : c.risk === 'amber' ? 'Пром. зона' : c.risk === 'medium' ? 'Стабильный' : 'Потенциал');
-      const riskClass = c.pilot ? 'is-pilot' : (c.risk === 'high' || c.risk === 'amber') ? 'is-amber' : 'is-green';
-      return `
-      <button class="eco-city-card ${c.pilot ? 'eco-city-card--pilot' : ''}" data-city-id="${c.id}" type="button" aria-label="Показать ${c.name} на карте">
-        <div class="eco-city-card__top">
-          <div>
-            <div class="eco-city-card__name">${c.name}</div>
-            <div class="eco-city-card__region">${c.region}</div>
-          </div>
-          <span class="eco-city-card__badge ${riskClass}">${riskLabel}</span>
+      const list = showAll ? sorted : sorted.slice(0, 8);
+      grid.innerHTML = `
+        <div class="city-rank">
+          <div class="city-rank__head"><span>Город / регион</span><span>Потенциал (оценка)</span></div>
+          ${list.map((c, idx) => {
+            const sam = c.target * DATA.meta.avgCheck;
+            const somClients = Math.round(c.target * DATA.meta.somRate);
+            const som = somClients * DATA.meta.avgCheck;
+            const pct = Math.max(6, (c.target / max) * 100);
+            const tag = c.pilot ? 'Пилот' : (c.risk === 'high' ? 'Высокий спрос' : c.risk === 'amber' ? 'Пром. зона' : 'Рост');
+            return `
+            <button class="city-rank__row ${c.pilot ? 'is-pilot' : ''}" data-city-id="${c.id}" type="button">
+              <div class="city-rank__main">
+                <div class="city-rank__name"><span class="city-rank__num">${idx+1}</span><span class="city-rank__title">${c.name}</span><span class="city-rank__region">${c.region}</span><span class="city-rank__tag">${tag}</span></div>
+                <div class="city-rank__bar"><i style="width:${pct.toFixed(1)}%"></i></div>
+              </div>
+              <div class="city-rank__meta">
+                <div class="city-rank__metric"><strong>${fmt(c.target)}</strong><span>целей</span></div>
+                <div class="city-rank__metric"><strong>${fmtMoney(sam)}</strong><span>SAM/год</span></div>
+                <div class="city-rank__metric city-rank__metric--accent"><strong>${somClients} · ${fmtMoney(som)}</strong><span>SOM 3%</span></div>
+              </div>
+            </button>`;
+          }).join('')}
         </div>
-        <div class="eco-city-card__metrics">
-          <span><b>${fmt(c.target)}</b> целей</span>
-          <span>SAM <b>${fmtMoney(sam)}</b></span>
-        </div>
-        <div class="eco-city-card__bar"><i style="--w:${pct.toFixed(1)}%"></i></div>
-        <div class="eco-city-card__foot">
-          <span>SOM 3%: <b>${somClients}</b> кл. · <b>${fmtMoney(som)}</b></span>
-        </div>
-      </button>`;
-      }).join('') + (!showAll && sorted.length > 6 ? `<button class="eco-city-more" id="ecoCityMore" type="button">Показать все ${sorted.length} городов <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>` : (showAll && sorted.length > 6 ? `<button class="eco-city-more" id="ecoCityMore" type="button">Свернуть</button>` : ''));
+        <button class="eco-city-more" id="ecoCityMore" type="button">${showAll ? 'Свернуть список' : `Показать все ${sorted.length} городов`}</button>`;
 
-      $$('.eco-city-card', grid).forEach(btn => {
+      $$('.city-rank__row', grid).forEach(btn => {
         btn.addEventListener('click', () => {
-          const city = DATA.cities.find(c => c.id === btn.dataset.cityId);
-          $$('.eco-city-card', grid).forEach(b => b.classList.toggle('is-active', b === btn));
+          const city = DATA.cities.find(x => x.id === btn.dataset.cityId);
+          $$('.city-rank__row', grid).forEach(b => b.classList.toggle('is-active', b === btn));
           if (city && focusCb) focusCb(city);
         });
       });
       const more = $('#ecoCityMore');
-      if (more) more.addEventListener('click', () => { showAll = !showAll; render(); });
+      if (more) more.addEventListener('click', () => { showAll = !showAll; render(); const el = grid.querySelector('.city-rank'); if(el) el.scrollIntoView({behavior:'smooth', block:'nearest'}); });
     };
     render();
   }
