@@ -14,13 +14,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/styles.css?v=20261216c">
+  <link rel="stylesheet" href="assets/styles.css?v=20261216d">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
   <script src="https://unpkg.com/deck.gl@9.1.14/dist.min.js" defer></script>
-  <script src="assets/map-data.js?v=20261216c" defer></script>
-  <script src="assets/map.js?v=20261216c" defer></script>
-  <script src="assets/app.js?v=20261216c" defer></script>
+  <script src="assets/map-data.js?v=20261216d" defer></script>
+  <script src="assets/map.js?v=20261216d" defer></script>
+  <script src="assets/app.js?v=20261216d" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -536,37 +536,49 @@
           <div>
             <span class="kicker">06 / CJM</span>
             <h2>Путь клиента — от риска к готовности</h2>
-            <p>3 роли, 7 этапов: от страха штрафа до спокойной проверки и продления подписки.</p>
+            <p>Интерактивная карта: выберите роль и этап, чтобы увидеть боль, действие и ценность.</p>
           </div>
-          <a class="btn btn-primary" href="cjm.html">Открыть карту пути <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-primary" href="cjm.html">Открыть полную CJM <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
-        <div class="cjm-teaser">
-          <button class="cjm-teaser-step reveal" data-go="cjm.html">
-            <span class="cjm-teaser-step__n">1</span><strong>Осознание</strong><small>страх штрафа</small>
-          </button>
-          <button class="cjm-teaser-step reveal" data-go="cjm.html">
-            <span class="cjm-teaser-step__n">2</span><strong>Поиск</strong><small>ПОД-9/10</small>
-          </button>
-          <button class="cjm-teaser-step reveal" data-go="cjm.html">
-            <span class="cjm-teaser-step__n">3</span><strong>Демо</strong><small>чек-лист 30 сек</small>
-          </button>
-          <button class="cjm-teaser-step reveal" data-go="cjm.html">
-            <span class="cjm-teaser-step__n">4</span><strong>Онбординг</strong><small>5 минут</small>
-          </button>
-          <button class="cjm-teaser-step reveal" data-go="cjm.html">
-            <span class="cjm-teaser-step__n">5</span><strong>Работа</strong><small>бот + журналы</small>
-          </button>
-          <button class="cjm-teaser-step reveal" data-go="cjm.html">
-            <span class="cjm-teaser-step__n">6</span><strong>Проверка</strong><small>документы готовы</small>
-          </button>
-          <button class="cjm-teaser-step reveal" data-go="cjm.html">
-            <span class="cjm-teaser-step__n is-accent">7</span><strong>Продление</strong><small>LTV / рекомендация</small>
-          </button>
-        </div>
-        <div class="cjm-teaser-personas">
-          <a class="persona-chip" href="cjm.html"><span>👤</span>Владелец МСБ</a>
-          <a class="persona-chip" href="cjm.html"><span>📊</span>Главный бухгалтер</a>
-          <a class="persona-chip" href="cjm.html"><span>🌿</span>Ответственный / эколог</a>
+
+        <div class="journey" id="journey">
+          <div class="journey-roles" aria-label="Роли">
+            <button class="journey-role is-active" data-role="owner" type="button"><span class="journey-role__icon">👤</span><span>Владелец МСБ</span></button>
+            <button class="journey-role" data-role="accountant" type="button"><span class="journey-role__icon">📊</span><span>Главный бухгалтер</span></button>
+            <button class="journey-role" data-role="eco" type="button"><span class="journey-role__icon">🌿</span><span>Ответственный / эколог</span></button>
+          </div>
+
+          <div class="journey-track" aria-label="Этапы пути клиента">
+            <button class="journey-step is-active" data-step="0" type="button"><span class="journey-step__num">1</span><span class="journey-step__name">Осознание</span></button>
+            <button class="journey-step" data-step="1" type="button"><span class="journey-step__num">2</span><span class="journey-step__name">Поиск</span></button>
+            <button class="journey-step" data-step="2" type="button"><span class="journey-step__num">3</span><span class="journey-step__name">Демо</span></button>
+            <button class="journey-step" data-step="3" type="button"><span class="journey-step__num">4</span><span class="journey-step__name">Онбординг</span></button>
+            <button class="journey-step" data-step="4" type="button"><span class="journey-step__num">5</span><span class="journey-step__name">Работа</span></button>
+            <button class="journey-step" data-step="5" type="button"><span class="journey-step__num">6</span><span class="journey-step__name">Проверка</span></button>
+            <button class="journey-step" data-step="6" type="button"><span class="journey-step__num">7</span><span class="journey-step__name">Продление</span></button>
+          </div>
+
+          <div class="journey-detail" id="journeyDetail">
+            <div class="journey-detail__left">
+              <span class="journey-detail__kicker" id="journeyKicker">Этап 1 / 7 · Владелец МСБ</span>
+              <h3 id="journeyTitle">Осознание риска</h3>
+              <p class="journey-detail__goal" id="journeyGoal">Понять, грозит ли штраф и что нужно сделать срочно.</p>
+              <div class="journey-detail__meta">
+                <div class="journey-meta"><span class="journey-meta__label">Боль</span><p id="journeyPain">Страх штрафа по ст. 16.44 КоАП и непонимание, какие документы обязательны.</p></div>
+                <div class="journey-meta"><span class="journey-meta__label">Действие в продукте</span><p id="journeyAction">Чек-лист готовности показывает риск и список первоочередных шагов.</p></div>
+              </div>
+            </div>
+            <div class="journey-detail__right">
+              <div class="journey-value">
+                <span class="journey-meta__label">Ценность</span>
+                <p id="journeyValue">За 30 секунд видно, где риск и сколько стоит бездействие.</p>
+              </div>
+              <div class="journey-kpis">
+                <div class="journey-kpi"><strong id="journeyKpi1">30 сек</strong><span>до первого результата</span></div>
+                <div class="journey-kpi"><strong id="journeyKpi2">до 22 500 BYN</strong><span>риск штрафа</span></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -778,45 +790,30 @@
         <div class="section-head">
           <span class="kicker">12 / SWOT-анализ</span>
           <h2>Сильные стороны и риски — честно</h2>
-          <p>Коротко о позиционировании ЭкоНорма BY на рынке экологического комплаенса.</p>
+          <p>Нажмите на блок, чтобы увидеть детали позиционирования ЭкоНорма BY.</p>
         </div>
-        <div class="swot2">
-          <article class="swot2-card swot2-card--s reveal">
-            <div class="swot2-card__head"><span class="swot2-badge">S</span><div><h3>Сильные стороны</h3><p>Почему продукт выигрывает</p></div></div>
-            <ul class="swot2-list">
-              <li>Локализация под РБ: ПОД-9/10, Постановление № 31</li>
-              <li>Низкий вход: 240 BYN/год</li>
-              <li>Запуск за 1 день, без ИТ-отдела</li>
-              <li>Web + Telegram-бот</li>
-            </ul>
-          </article>
-          <article class="swot2-card swot2-card--w reveal">
-            <div class="swot2-card__head"><span class="swot2-badge">W</span><div><h3>Слабые стороны</h3><p>Что нужно усилить</p></div></div>
-            <ul class="swot2-list">
-              <li>Небольшой бюджет на маркетинг</li>
-              <li>Низкий чек в сегменте МСБ</li>
-              <li>Нужны первые кейсы</li>
-              <li>Требуется обновлять базу норм</li>
-            </ul>
-          </article>
-          <article class="swot2-card swot2-card--o reveal">
-            <div class="swot2-card__head"><span class="swot2-badge">O</span><div><h3>Возможности</h3><p>Где рост</p></div></div>
-            <ul class="swot2-list">
-              <li>Новые правила № 31 и давление проверок</li>
-              <li>135 тыс. МСБ + 204,4 тыс. ИП</li>
-              <li>Дефицит экологов в бизнесе</li>
-              <li>Партнёры: бухгалтеры и перевозчики</li>
-            </ul>
-          </article>
-          <article class="swot2-card swot2-card--t reveal">
-            <div class="swot2-card__head"><span class="swot2-badge">T</span><div><h3>Угрозы</h3><p>Что контролируем</p></div></div>
-            <ul class="swot2-list">
-              <li>ERP и госсистемы</li>
-              <li>Инертность «ведём в Excel»</li>
-              <li>Экономическая нестабильность</li>
-              <li>Частые изменения законодательства</li>
-            </ul>
-          </article>
+        <div class="swotx" id="swotTabs">
+          <div class="swotx-tabs" role="tablist" aria-label="SWOT">
+            <button class="swotx-tab is-active" role="tab" aria-selected="true" data-swot="s"><span class="swotx-tab__key">S</span><span class="swotx-tab__label">Сильные стороны</span></button>
+            <button class="swotx-tab" role="tab" aria-selected="false" data-swot="w"><span class="swotx-tab__key">W</span><span class="swotx-tab__label">Слабые стороны</span></button>
+            <button class="swotx-tab" role="tab" aria-selected="false" data-swot="o"><span class="swotx-tab__key">O</span><span class="swotx-tab__label">Возможности</span></button>
+            <button class="swotx-tab" role="tab" aria-selected="false" data-swot="t"><span class="swotx-tab__key">T</span><span class="swotx-tab__label">Угрозы</span></button>
+          </div>
+          <div class="swotx-panel">
+            <div class="swotx-panel__meta">
+              <div class="swotx-panel__badge" id="swotBadge">S</div>
+              <div>
+                <p class="swotx-panel__eyebrow" id="swotEyebrow">Почему продукт выигрывает</p>
+                <h3 class="swotx-panel__title" id="swotTitle">Сильные стороны</h3>
+              </div>
+            </div>
+            <div class="swotx-items" id="swotItems">
+              <div class="swotx-item"><span class="swotx-item__dot"></span><div><strong>Локализация под РБ</strong><p>ПОД-9/10, классификатор отходов и Постановление № 31 — из коробки.</p></div></div>
+              <div class="swotx-item"><span class="swotx-item__dot"></span><div><strong>Низкий порог входа</strong><p>240 BYN/год — доступно даже для микро-бизнеса и ИП.</p></div></div>
+              <div class="swotx-item"><span class="swotx-item__dot"></span><div><strong>Быстрый старт</strong><p>Запуск за 1 день, без ИТ-отдела и сложного внедрения.</p></div></div>
+              <div class="swotx-item"><span class="swotx-item__dot"></span><div><strong>Удобный канал</strong><p>Web-кабинет + Telegram-бот для ответственного сотрудника.</p></div></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

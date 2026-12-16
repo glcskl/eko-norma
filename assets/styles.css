@@ -1039,3 +1039,70 @@ ul, ol { padding-left: 0; list-style: none; }
 @media (max-width: 600px) {
   .team-card__photo { width: 150px; height: 150px; min-height: 150px; max-height: 150px; }
 }
+/* SWOT interactive */
+.swotx { display:grid; gap:20px; }
+.swotx-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.swotx-tab { display:flex; align-items:center; gap:12px; padding:16px 18px; border-radius:18px; border:1px solid rgba(24,58,42,.12); background:#fff; cursor:pointer; font:inherit; color:var(--ink); transition:all .2s ease; box-shadow:0 8px 24px rgba(20,50,35,.04); }
+.swotx-tab:hover { transform:translateY(-2px); }
+.swotx-tab__key { width:38px; height:38px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:16px; flex:0 0 auto; }
+.swotx-tab__label { font-size:14px; font-weight:700; text-align:left; }
+.swotx-tab[data-swot="s"] .swotx-tab__key{background:#e8f5ee;color:#1f6a4a;} .swotx-tab[data-swot="s"].is-active{border-color:#3f8f64;background:#f3faf6;}
+.swotx-tab[data-swot="w"] .swotx-tab__key{background:#fff3e8;color:#c96a2b;} .swotx-tab[data-swot="w"].is-active{border-color:#e09a5a;background:#fffaf5;}
+.swotx-tab[data-swot="o"] .swotx-tab__key{background:#eef7e8;color:#5a8a3a;} .swotx-tab[data-swot="o"].is-active{border-color:#8bc06a;background:#f8fcf5;}
+.swotx-tab[data-swot="t"] .swotx-tab__key{background:#fdeeee;color:#c45555;} .swotx-tab[data-swot="t"].is-active{border-color:#e07a7a;background:#fff8f8;}
+.swotx-panel { background:#fff; border:1px solid rgba(24,58,42,.1); border-radius:28px; padding:28px; box-shadow:0 14px 40px rgba(20,50,35,.05); }
+.swotx[data-active="s"] .swotx-panel{border-top:5px solid #3f8f64;} .swotx[data-active="w"] .swotx-panel{border-top:5px solid #e09a5a;} .swotx[data-active="o"] .swotx-panel{border-top:5px solid #8bc06a;} .swotx[data-active="t"] .swotx-panel{border-top:5px solid #e07a7a;}
+.swotx-panel__meta { display:flex; gap:16px; align-items:flex-start; margin-bottom:22px; }
+.swotx-panel__badge { width:56px; height:56px; border-radius:18px; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:900; flex:0 0 auto; }
+.swotx[data-active="s"] .swotx-panel__badge{background:#e8f5ee;color:#1f6a4a;} .swotx[data-active="w"] .swotx-panel__badge{background:#fff3e8;color:#c96a2b;} .swotx[data-active="o"] .swotx-panel__badge{background:#eef7e8;color:#5a8a3a;} .swotx[data-active="t"] .swotx-panel__badge{background:#fdeeee;color:#c45555;}
+.swotx-panel__eyebrow { margin:0 0 4px; font-size:13px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+.swotx-panel__title { margin:0; font-size:30px; color:var(--ink); }
+.swotx-items { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.swotx-item { display:flex; gap:14px; padding:18px; border-radius:18px; background:#f7faf8; border:1px solid rgba(24,58,42,.06); }
+.swotx-item__dot { width:10px; height:10px; border-radius:50%; margin-top:7px; flex:0 0 auto; background:#5d9d72; }
+.swotx[data-active="w"] .swotx-item__dot{background:#e09a5a;} .swotx[data-active="o"] .swotx-item__dot{background:#8bc06a;} .swotx[data-active="t"] .swotx-item__dot{background:#e07a7a;}
+.swotx-item strong { display:block; font-size:16px; color:var(--ink); margin-bottom:4px; }
+.swotx-item p { margin:0; font-size:14px; line-height:1.7; color:#51685d; }
+@media (max-width: 900px) { .swotx-tabs { grid-template-columns:repeat(2,minmax(0,1fr)); } .swotx-items{grid-template-columns:1fr;} }
+@media (max-width: 560px) { .swotx-tabs { grid-template-columns:1fr; } .swotx-panel__title{font-size:24px;} .swotx-panel{padding:20px;} }
+
+/* Journey interactive */
+.journey { display:grid; gap:20px; }
+.journey-roles { display:flex; gap:12px; flex-wrap:wrap; }
+.journey-role { display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border-radius:999px; border:1px solid rgba(24,58,42,.12); background:#fff; color:var(--ink); font:inherit; font-size:14px; font-weight:700; cursor:pointer; }
+.journey-role.is-active { background:var(--forest); color:#fff; border-color:var(--forest); }
+.journey-role__icon { font-size:16px; line-height:1; }
+.journey-track { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:10px; position:relative; }
+.journey-track::before { content:""; position:absolute; left:20px; right:20px; top:24px; height:3px; background:#dbe8df; border-radius:999px; z-index:0; }
+.journey-step { position:relative; z-index:1; background:transparent; border:0; padding:0; cursor:pointer; text-align:center; font:inherit; }
+.journey-step__num { width:48px; height:48px; margin:0 auto 10px; border-radius:50%; background:#fff; border:2px solid #cfe0d4; display:flex; align-items:center; justify-content:center; font-weight:800; color:#567063; box-shadow:0 6px 16px rgba(20,50,35,.05); }
+.journey-step__name { display:block; font-size:13px; font-weight:700; color:#4f675c; line-height:1.3; }
+.journey-step.is-active .journey-step__num { background:var(--forest); border-color:var(--forest); color:#fff; transform:scale(1.04); }
+.journey-step.is-active .journey-step__name { color:var(--forest); }
+.journey-step.is-done .journey-step__num { background:#e8f3ec; border-color:#7fb08f; color:#2f6a4a; }
+.journey-detail { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:24px; background:#fff; border:1px solid rgba(24,58,42,.1); border-radius:28px; padding:28px; box-shadow:0 14px 40px rgba(20,50,35,.05); }
+.journey-detail__kicker { display:inline-block; margin-bottom:8px; font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--green-dark); }
+.journey-detail h3 { margin:0 0 10px; font-size:30px; color:var(--ink); }
+.journey-detail__goal { margin:0 0 20px; font-size:17px; line-height:1.7; color:#425a50; }
+.journey-detail__meta { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.journey-meta, .journey-value { padding:18px; border-radius:18px; background:#f7faf8; border:1px solid rgba(24,58,42,.06); }
+.journey-meta__label { display:block; margin-bottom:8px; font-size:12px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:#5f7469; }
+.journey-meta p, .journey-value p { margin:0; font-size:15px; line-height:1.75; color:#425a50; }
+.journey-detail__right { display:flex; flex-direction:column; gap:16px; }
+.journey-kpis { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.journey-kpi { padding:18px; border-radius:18px; background:linear-gradient(180deg,#1a4f39,#163f2f); color:#f4fbf7; }
+.journey-kpi strong { display:block; font-size:24px; margin-bottom:4px; }
+.journey-kpi span { font-size:13px; color:rgba(232,243,236,.76); line-height:1.5; }
+@media (max-width: 980px) { .journey-track { grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; } .journey-track::before{display:none;} .journey-detail{grid-template-columns:1fr;} }
+@media (max-width: 640px) { .journey-track { grid-template-columns:repeat(2,minmax(0,1fr)); } .journey-detail__meta,.journey-kpis{grid-template-columns:1fr;} .journey-detail{padding:20px;} .journey-detail h3{font-size:24px;} }
+/* City filters + readable metrics */
+.city-filters { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 12px; }
+.city-filter { padding:9px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.05); color:rgba(232,243,236,.75); font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
+.city-filter:hover { background:rgba(255,255,255,.1); color:#fff; }
+.city-filter.is-active { background:#a3d678; border-color:#a3d678; color:#163f2f; }
+.city-rank__row { grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); }
+.city-rank__meta { gap:10px; }
+.city-rank__metric { padding:10px 0; border-radius:12px; }
+.city-rank__metric strong { font-size:16px; }
+.city-rank__metric span { font-size:11px; }
+@media (max-width: 700px) { .city-rank__meta { grid-template-columns:repeat(2,minmax(0,1fr)); } .city-rank__metric--accent { grid-column:1/-1; } }

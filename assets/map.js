@@ -264,6 +264,12 @@
       grid.innerHTML = `
         <div class="city-rank">
           <div class="city-rank__head"><span>Город / регион</span><span>Потенциал (оценка)</span></div>
+          <div class="city-filters" role="group" aria-label="Фильтр городов">
+            <button class="city-filter is-active" data-filter="all" type="button">Все</button>
+            <button class="city-filter" data-filter="regional" type="button">Областные центры</button>
+            <button class="city-filter" data-filter="district" type="button">Районные</button>
+            <button class="city-filter" data-filter="pilot" type="button">Пилот</button>
+          </div>
           ${list.map((c, idx) => {
             const sam = c.target * DATA.meta.avgCheck;
             const somClients = Math.round(c.target * DATA.meta.somRate);
@@ -285,6 +291,20 @@
           }).join('')}
         </div>
         <button class="eco-city-more" id="ecoCityMore" type="button">${showAll ? 'Свернуть список' : `Показать все ${sorted.length} городов`}</button>`;
+
+      let activeFilter = 'all';
+      const applyFilter = (f) => {
+        activeFilter = f;
+        $$('.city-filter', grid).forEach(b => b.classList.toggle('is-active', b.dataset.filter === f));
+        $$('.city-rank__row', grid).forEach(row => {
+          const city = DATA.cities.find(x => x.id === row.dataset.cityId);
+          const regional = city && city.target >= 1000;
+          const visible = f === 'all' || (f === 'regional' && regional) || (f === 'district' && !regional) || (f === 'pilot' && city && city.pilot);
+          row.style.display = visible ? '' : 'none';
+        });
+      };
+      $$('.city-filter', grid).forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.filter)));
+      applyFilter(activeFilter);
 
       $$('.city-rank__row', grid).forEach(btn => {
         btn.addEventListener('click', () => {
