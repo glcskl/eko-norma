@@ -217,3 +217,187 @@
     });
   }
 })();
+
+  /* ---------- CJM (Customer Journey Map) ---------- */
+  const cjmData = {
+    owner: {
+      note: '<strong>Владелец МСБ</strong> — отвечает за риск штрафов и хочет спокойствие перед проверкой Минприроды без найма штатного эколога.',
+      stages: [
+        { title: 'Осознание проблемы', action: 'Получает сигнал о проверке или штрафе; слышит о Постановлении № 31.', touch: 'Новости, коллеги, инспекция, бухгалтер.', pain: 'Страх штрафа до 500 БВ (до 22 500 BYN) и остановки деятельности.', solution: 'Контент «что грозит за отсутствие журналов» + калькулятор риска.' },
+        { title: 'Поиск решения', action: 'Спрашивает бухгалтера, ищет шаблоны ПОД-9/ПОД-10 и консультантов.', touch: 'Google/Яндекс, чаты, бухгалтерские партнёры.', pain: 'Консультанты дорого, ERP сложно, Excel ненадёжен.', solution: 'SEO-страницы под ПОД-9/ПОД-10, понятное предложение: 240 BYN/год.' },
+        { title: 'Знакомство с ЭкоНорма BY', action: 'Проходит бесплатный чек-лист/калькулятор готовности.', touch: 'Лендинг, демо «Индекс готовности», Telegram.', pain: 'Не понимает, какие документы отсутствуют именно у него.', solution: 'Демо-чеклист за 30 сек + протокол пробелов и понятный план действий.' },
+        { title: 'Онбординг', action: 'Регистрирует компанию, площадку, ответственного.', touch: 'Веб-кабинет, мастер настройки.', pain: 'Нет времени и ИТ-ресурсов на внедрение.', solution: 'Пошаговый мастер: профиль и первый журнал за 5 минут, без ИТ-отдела.' },
+        { title: 'Регулярное использование', action: 'Контролирует статус готовности раз в неделю/месяц.', touch: 'Дашборд, e-mail/Telegram-отчёт.', pain: 'Не видно общей картины по площадкам и рискам.', solution: '«Индекс готовности» и отчёт собственника: что ок, что нужно закрыть.' },
+        { title: 'Успешная проверка', action: 'Предоставляет инспектору журналы, паспорта, акты.', touch: 'Выгрузка PDF/печать, кабинет.', pain: 'До этого проверка = стресс и аврал.', solution: 'Пакет документов в одном месте, история изменений, протокол готовности.' },
+        { title: 'Продление и рекомендация', action: 'Продлевает подписку, рекомендует партнёрам.', touch: 'Счёт в BYN, поддержка, партнёрская программа.', pain: 'Опасение «заплатил и не пользуюсь».', solution: 'Напоминания о ценности, отчёты об экономии времени, бонус за рекомендацию.' }
+      ]
+    },
+    accountant: {
+      note: '<strong>Главный бухгалтер</strong> — ведёт учёт отходов «заодно» с основной работой, боится ошибок в формах и сроках.',
+      stages: [
+        { title: 'Осознание проблемы', action: 'Обнаруживает, что журналы ПОД-9/10 не заполнены или устарели.', touch: 'Запрос руководителя, письмо инспекции.', pain: 'Лишняя ответственность и риск ошибки в незнакомой сфере.', solution: 'Шаблоны под формы РБ и подсказки по заполнению.' },
+        { title: 'Поиск решения', action: 'Ищет готовые Excel-шаблоны и инструкции.', touch: 'Поисковики, форумы бухгалтеров, Telegram-чаты.', pain: 'Шаблоны не обновляются, легко ошибиться в кодах отходов.', solution: 'Актуальный классификатор отходов и формы ПОД-9/ПОД-10 «из коробки».' },
+        { title: 'Знакомство с ЭкоНорма BY', action: 'Тестирует демо, проверяет, совпадают ли формы.', touch: 'Демо-кабинет, примеры документов.', pain: 'Недоверие к «ещё одному сервису».', solution: 'Прозрачный демо-расчёт, локализация под РБ, закрывающие документы.' },
+        { title: 'Онбординг', action: 'Вносит отходы, контрагентов, ответственных.', touch: 'Веб-кабинет, импорт/подсказки.', pain: 'Долгий ручной ввод.', solution: 'Справочник отходов, автоподстановка кодов, настройка за 5 минут.' },
+        { title: 'Регулярное использование', action: 'Ежемесячно заполняет журналы, формирует акты.', touch: 'Кабинет, Telegram-напоминания.', pain: 'Забывает сроки, путает версии файлов.', solution: 'Автозаполнение ПОД-9/10, напоминания в Telegram, единая история.' },
+        { title: 'Успешная проверка', action: 'Быстро выгружает нужные документы по запросу.', touch: 'Экспорт PDF/Excel, печать.', pain: 'Аварийный поиск документов по папкам.', solution: 'Один клик — журнал/акт/паспорт, всё актуально и в одном месте.' },
+        { title: 'Продление и рекомендация', action: 'Включает сервис в регулярный рабочий процесс.', touch: 'Продление в BYN, поддержка.', pain: 'Нужно обосновать стоимость руководителю.', solution: 'Отчёт: время сэкономлено, риски закрыты, цена меньше штрафа/консультанта.' }
+      ]
+    },
+    eco: {
+      note: '<strong>Ответственный / эколог</strong> — фактически отвечает за журналы и соответствие требованиям, часто совмещает роли.',
+      stages: [
+        { title: 'Осознание проблемы', action: 'Понимает, что не успевает вести учёт по площадкам.', touch: 'Обход площадок, запросы руководства.', pain: 'Много объектов, разрозненные данные, высокий личный риск.', solution: 'Единый реестр отходов и площадок с понятным статусом.' },
+        { title: 'Поиск решения', action: 'Сравнивает Excel, консультантов и ERP.', touch: 'Проф. сообщества, коллеги, сайты.', pain: 'ERP дорогие и не под РБ, Excel ломается при передаче.', solution: 'Лёгкий SaaS под РБ: ПОД-9/10, паспорта, акты без внедрения ERP.' },
+        { title: 'Знакомство с ЭкоНорма BY', action: 'Проверяет классификатор и корректность форм.', touch: 'Демо, карточки отходов.', pain: 'Сомнение в соответствии законодательству РБ.', solution: 'Классификатор отходов РБ, шаблоны по Постановлению № 31.' },
+        { title: 'Онбординг', action: 'Заводит места накопления, отходы, паспорта.', touch: 'Веб-кабинет, мастер инвентаризации.', pain: 'Сложно стартовать «с нуля».', solution: 'Мастер инвентаризации и готовые поля для паспорта отхода.' },
+        { title: 'Регулярное использование', action: 'Вносит движения отходов, контролирует договоры и акты.', touch: 'Кабинет, Telegram-бот, календарь.', pain: 'Срывы сроков, забытые акты, человеческий фактор.', solution: 'Telegram-напоминания, автогенерация актов, контроль сроков договоров.' },
+        { title: 'Успешная проверка', action: 'Показывает полный пакет документов и историю.', touch: 'Проверка Минприроды, выгрузка документов.', pain: 'Любая мелкая ошибка = предписание.', solution: 'Индекс готовности + пакет ПОД-9/10, паспорта, договоры, акты.' },
+        { title: 'Продление и рекомендация', action: 'Использует как стандарт работы на всех площадках.', touch: 'Кабинет, тариф «Бизнес/Сеть».', pain: 'При росте числа площадок нужен масштаб.', solution: 'Мультиплощадочность, тарифы по площадкам, отчёты для руководства.' }
+      ]
+    }
+  };
+
+  function renderCJM(personaKey) {
+    const grid = document.getElementById('cjmGrid');
+    const note = document.getElementById('cjmPersonaNote');
+    const data = cjmData[personaKey] || cjmData.owner;
+    if (note) note.innerHTML = data.note;
+    if (!grid) return;
+    grid.innerHTML = data.stages.map((s, i) => `
+      <article class="cjm-stage">
+        <span class="cjm-stage__num">${i + 1}</span>
+        <h3>${s.title}</h3>
+        <div class="cjm-block">
+          <div class="cjm-block__label"><span class="cjm-dot cjm-dot--action"></span>Действия</div>
+          <p>${s.action}</p>
+        </div>
+        <div class="cjm-block">
+          <div class="cjm-block__label"><span class="cjm-dot cjm-dot--action" style="background:#8aa39a"></span>Точки контакта</div>
+          <p>${s.touch}</p>
+        </div>
+        <div class="cjm-block">
+          <div class="cjm-block__label"><span class="cjm-dot cjm-dot--pain"></span>Боли / эмоции</div>
+          <p>${s.pain}</p>
+        </div>
+        <div class="cjm-block">
+          <div class="cjm-block__label"><span class="cjm-dot cjm-dot--solution"></span>ЭкоНорма BY</div>
+          <p>${s.solution}</p>
+        </div>
+      </article>`).join('');
+  }
+
+  const cjmTabs = Array.from(document.querySelectorAll('.cjm-tab'));
+  cjmTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      cjmTabs.forEach(t => { t.classList.toggle('is-active', t === tab); t.setAttribute('aria-selected', String(t === tab)); });
+      renderCJM(tab.dataset.persona);
+    });
+  });
+  renderCJM('owner');
+
+  /* ---------- Charts (forecast & investment) ---------- */
+  function initCharts() {
+    if (typeof Chart === 'undefined') return;
+
+    const growthCtx = document.getElementById('growthChart');
+    if (growthCtx) {
+      new Chart(growthCtx, {
+        data: {
+          labels: ['Старт', 'Год 1 (пилот)', 'Год 2 (регионы)', 'Год 3 (РБ)'],
+          datasets: [
+            {
+              type: 'bar',
+              label: 'Выручка, BYN',
+              data: [0, 10800, 115200, 382560],
+              backgroundColor: 'rgba(31,106,74,0.18)',
+              borderColor: 'rgba(31,106,74,0.55)',
+              borderWidth: 1,
+              borderRadius: 8,
+              yAxisID: 'y',
+            },
+            {
+              type: 'line',
+              label: 'Клиенты',
+              data: [0, 45, 480, 1594],
+              borderColor: '#1f6a4a',
+              backgroundColor: '#1f6a4a',
+              tension: 0.35,
+              pointRadius: 4,
+              pointHoverRadius: 6,
+              yAxisID: 'y1',
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, usePointStyle: true } },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  const v = ctx.parsed.y;
+                  if (ctx.dataset.yAxisID === 'y') return ' Выручка: ' + v.toLocaleString('ru-RU') + ' BYN';
+                  return ' Клиенты: ' + v.toLocaleString('ru-RU');
+                }
+              }
+            }
+          },
+          scales: {
+            y: { beginAtZero: true, position: 'left', ticks: { callback: v => v >= 1000 ? (v/1000)+'k' : v }, grid: { color: 'rgba(0,0,0,0.05)' } },
+            y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false }, ticks: { callback: v => v } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    const fundsCtx = document.getElementById('fundsChart');
+    if (fundsCtx) {
+      new Chart(fundsCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Разработка MVP', 'Маркетинг и продажи', 'Юр./методология', 'Операционные расходы'],
+          datasets: [{
+            data: [20250, 11250, 6750, 6750],
+            backgroundColor: ['#1f6a4a', '#6fae7a', '#f0b45c', '#b7d7a8'],
+            borderColor: '#ffffff',
+            borderWidth: 4,
+            hoverOffset: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '68%',
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  const total = ctx.dataset.data.reduce((a,b)=>a+b,0);
+                  const v = ctx.parsed;
+                  const pct = Math.round((v/total)*100);
+                  return ' ' + ctx.label + ': ' + v.toLocaleString('ru-RU') + ' BYN (' + pct + '%)';
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+  }
+
+  // Init charts after load (Chart.js is deferred)
+  if (document.readyState === 'complete') initCharts();
+  else window.addEventListener('load', initCharts);
+
+  /* ---------- Roadmap subtle interaction ---------- */
+  const phases = Array.from(document.querySelectorAll('.roadmap-phase'));
+  phases.forEach(phase => {
+    phase.addEventListener('click', () => {
+      phases.forEach(p => p.classList.toggle('is-active', p === phase));
+    });
+  });
