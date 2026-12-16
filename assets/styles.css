@@ -880,3 +880,22 @@ ul, ol { padding-left: 0; list-style: none; }
 .author-photo { width:72px; height:72px; border-radius:20px; object-fit:cover; flex:0 0 auto; border:2px solid rgba(31,106,74,.12); background:#e8f0ea; }
 .author-photo--sm { width:56px; height:56px; border-radius:16px; margin-bottom:8px; }
 .authors-inline > div { display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
+/* Readability fixes */
+.compare-col p, .swot li, .sources-list li, .channel-card p, .segment-row small { font-size:15px; line-height:1.75; }
+.compare-col h3, .swot h3 { font-size:22px; margin-bottom:16px; }
+.plain-list li { padding:14px 0; gap:14px; }
+.plain-list li > span { width:34px; height:34px; font-size:12px; }
+.sources-list { gap:14px; }
+.sources-list li { padding-left:10px; }
+.author-role { display:inline-block; font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--green-700); margin-bottom:6px; }
+.mission-block { margin-bottom:28px; max-width:860px; }
+.mission-text { font-size:20px; line-height:1.8; color:#3f5a4d; margin-top:14px; }
+.author-card--featured { padding:28px; align-items:flex-start; }
+.author-card--featured .author-photo { width:96px; height:96px; border-radius:24px; }
+.author-card--featured h3 { font-size:24px; margin:4px 0 8px; }
+.author-card--featured p { font-size:15px; line-height:1.7; color:#4a6157; margin:0; }
+@media (max-width: 700px) {
+  .mission-text { font-size:17px; }
+  .author-card--featured { padding:20px; }
+  .author-card--featured .author-photo { width:76px; height:76px; }
+}

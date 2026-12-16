@@ -832,22 +832,30 @@
       </div>
     </section>
 
-    <!-- ================= AUTHORS ================= -->
+    <!-- ================= MISSION / AUTHORS ================= -->
     <section class="section authors-section" id="authors">
       <div class="container">
-        <div class="section-head">
-          <span class="kicker">14 / Команда</span>
-          <h2>Авторы проекта</h2>
-          <p>Идея, исследование рынка и оформление учебного проекта по ЛЭС.</p>
+        <div class="mission-block reveal">
+          <span class="kicker">14 / Миссия и команда</span>
+          <h2>Делаем экологический комплаенс простым для малого бизнеса</h2>
+          <p class="mission-text">Миссия <strong>ЭкоНорма BY</strong> — помочь малому бизнесу Беларуси вести учёт отходов спокойно и законно: без штрафов, авралов перед проверкой и ручной бумажной рутины. Мы превращаем сложные требования Минприроды в понятный цифровой процесс, доступный по цене подписки.</p>
         </div>
         <div class="authors">
-          <article class="author-card reveal">
+          <article class="author-card author-card--featured reveal">
             <img class="author-photo" src="assets/tokar.png" alt="Токарь Глеб Максимович" loading="lazy">
-            <div><h3>Токарь Глеб Максимович</h3><p>CEO · управленец</p></div>
+            <div>
+              <span class="author-role">CEO · управленец</span>
+              <h3>Токарь Глеб Максимович</h3>
+              <p>Отвечает за стратегию продукта, бизнес-модель, партнёрства и развитие ЭкоНорма BY.</p>
+            </div>
           </article>
-          <article class="author-card reveal">
+          <article class="author-card author-card--featured reveal">
             <img class="author-photo" src="assets/hristich.png" alt="Христич Даниил Андреевич" loading="lazy">
-            <div><h3>Христич Даниил Андреевич</h3><p>Маркетолог</p></div>
+            <div>
+              <span class="author-role">Маркетолог</span>
+              <h3>Христич Даниил Андреевич</h3>
+              <p>Отвечает за CustDev, позиционирование, каналы привлечения и коммуникацию с аудиторией МСБ.</p>
+            </div>
           </article>
         </div>
       </div>
@@ -866,7 +874,7 @@
           <label class="sr-only" for="email">Ваш e-mail</label>
           <input id="email" name="email" type="email" placeholder="name@company.by" required autocomplete="email">
           <button class="btn btn-primary" type="submit">Оставить заявку</button>
-          <p class="form-note" id="formNote">Демо-форма: заявка не отправляется на сервер.</p>
+          <p class="form-note" id="formNote" aria-live="polite"></p>
         </form>
       </div>
     </section>
