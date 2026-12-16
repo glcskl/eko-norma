@@ -1217,3 +1217,6 @@ ul, ol { padding-left: 0; list-style: none; }
   .compare-pair__arrow { flex-direction:row; justify-content:flex-start; padding:0 6px; }
   .compare-pair__arrow span { max-width:none; }
 }
+/* ensure both team photos visible */
+.team-card__photo, .team-card__photo img, .author-photo { display:block !important; visibility:visible !important; opacity:1 !important; }
+.team-card__photo { background:#e7efe9 !important; }

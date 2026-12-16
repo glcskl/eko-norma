@@ -216,7 +216,6 @@
       if (valid) leadForm.reset();
     });
   }
-})();
 
   /* ---------- CJM (Customer Journey Map) ---------- */
   const cjmData = {
@@ -554,3 +553,4 @@
   } else {
     barContainers.forEach(el => el.classList.add('revealed'));
   }
+})();
