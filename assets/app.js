@@ -299,7 +299,8 @@
   /* ---------- Charts (forecast & investment) ---------- */
   let chartsDone = false;
   function initCharts() {
-    if (chartsDone || typeof Chart === 'undefined') return;
+    if (chartsDone) return;
+    if (typeof Chart === 'undefined') return;
     chartsDone = true;
 
     const growthCtx = document.getElementById('growthChart');
@@ -396,11 +397,20 @@
   function triggerCharts() {
     const el = document.getElementById('growthChart') || document.getElementById('fundsChart');
     if (!el) { initCharts(); return; }
-    if (!('IntersectionObserver' in window)) { initCharts(); return; }
+    const run = () => {
+      if (typeof Chart !== 'undefined') { initCharts(); return true; }
+      return false;
+    };
+    if (!('IntersectionObserver' in window)) { run() || setTimeout(run, 300); return; }
     const o = new IntersectionObserver((entries, obs) => {
-      if (entries.some(e => e.isIntersecting)) { initCharts(); obs.disconnect(); }
-    }, { threshold: 0.2 });
+      if (entries.some(e => e.isIntersecting)) {
+        if (run()) { obs.disconnect(); }
+        else { setTimeout(() => { run(); obs.disconnect(); }, 400); }
+      }
+    }, { threshold: 0.15 });
     o.observe(el);
+    // fallback: if user never scrolls there but Chart loads late, try once
+    setTimeout(() => { if (!chartsDone && typeof Chart !== 'undefined') { const r = el.getBoundingClientRect(); if (r.top < window.innerHeight && r.bottom > 0) run(); } }, 1500);
   }
   if (document.readyState === 'complete') triggerCharts();
   else window.addEventListener('load', triggerCharts);
