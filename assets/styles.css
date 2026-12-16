@@ -1016,3 +1016,26 @@ ul, ol { padding-left: 0; list-style: none; }
 .compare-list strong { display:block; font-size:17px; margin-bottom:4px; color:var(--ink); }
 .compare-list span { display:block; font-size:15px; line-height:1.7; color:#51685d; }
 @media (max-width: 800px) { .compare { grid-template-columns:1fr; } }
+/* team photos as circles */
+.team-card { text-align: center; padding: 32px 28px 30px; }
+.team-card__photo {
+  width: 180px; height: 180px; min-height: 180px; max-height: 180px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  overflow: hidden;
+  border: 5px solid #eef5f0;
+  box-shadow: 0 10px 28px rgba(20,50,35,.10);
+  background: #e7efe9;
+}
+.team-card__photo img {
+  width: 100%; height: 100%; display: block;
+  object-fit: cover;
+  object-position: center 22%;
+}
+.team-card__body { padding: 0; }
+.team-card__role { margin-bottom: 10px; }
+.team-card p { max-width: 340px; margin: 0 auto; }
+@media (max-width: 600px) {
+  .team-card__photo { width: 150px; height: 150px; min-height: 150px; max-height: 150px; }
+}
