@@ -36,11 +36,10 @@
       </a>
 
       <nav class="nav" id="nav" aria-label="Основная навигация">
+        <a href="#eco-map">Карта</a>
         <a href="#problem">Проблема</a>
         <a href="#solution">Решение</a>
-        <a href="#tariffs">Тарифы</a>
         <a href="#market">Рынок</a>
-        <a href="#eco-map">Карта</a>
         <a href="#roadmap">Roadmap</a>
         <a href="#forecast">Прогноз</a>
         <a href="#investment">Инвестиции</a>
@@ -129,11 +128,65 @@
       </div>
     </section>
 
+    <!-- ================= MAP ================= -->
+    <section class="section section-dark" id="eco-map">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <span class="kicker">01 / География спроса</span>
+            <h2>Карта плотности МСБ и ИП по Беларуси</h2>
+            <p>Оценочная 3D-визуализация целевой аудитории: где концентрируются организации и ИП, которым нужен учёт отходов. Акцент — пилотный запуск в Витебске и масштабирование на областные центры.</p>
+          </div>
+          <div class="map-legend" aria-label="Легенда карты">
+            <span class="map-legend__item"><i style="--c:#349460"></i>Базовая плотность</span>
+            <span class="map-legend__item"><i style="--c:#a3d678"></i>Рост спроса</span>
+            <span class="map-legend__item"><i style="--c:#f0ad54"></i>Высокий риск / пром. зона</span>
+            <span class="map-legend__item"><i style="--c:#f5c45e"></i>Пилотный регион</span>
+          </div>
+        </div>
+
+        <div class="map-shell">
+          <div class="map-toolbar">
+            <div class="map-toolbar__left">
+              <span class="map-toolbar__title"><span class="pulse"></span> Плотность целевой аудитории · 3D-гексагоны</span>
+            </div>
+            <div class="map-toolbar__right">
+              <div class="segmented" id="ecoMapMetric" role="group" aria-label="Режим карты">
+                <button type="button" data-metric="relief" class="is-active">3D-рельеф</button>
+                <button type="button" data-metric="dots">Точки</button>
+              </div>
+              <button class="map-icon-btn" id="ecoMapZoomIn" type="button" aria-label="Приблизить">+</button>
+              <button class="map-icon-btn" id="ecoMapZoomOut" type="button" aria-label="Отдалить">−</button>
+              <button class="map-icon-btn" id="ecoMapReset" type="button" aria-label="Сбросить вид">⟲</button>
+            </div>
+          </div>
+          <div class="eco-map-canvas" id="ecoMap">
+            <div class="map-loading">Загружаем карту Беларуси…</div>
+          </div>
+          <div class="map-fallback" id="ecoMapFallback" hidden></div>
+          <div class="map-toolbar map-toolbar--foot">
+            <span class="map-footnote" id="ecoMapDescription">3D-карта плотности целевой аудитории МСБ и ИП по Беларуси.</span>
+            <span class="map-footnote map-footnote--muted">deck.gl · MapLibre · оценочная визуализация на основе Белстат</span>
+          </div>
+        </div>
+
+        <div class="map-kpi-strip">
+          <div class="map-kpi"><strong>135 000</strong><span>организаций МСБ в РБ</span></div>
+          <div class="map-kpi"><strong>204 400</strong><span>ИП в РБ</span></div>
+          <div class="map-kpi"><strong>53 120</strong><span>целевых организаций (SAM-база)</span></div>
+          <div class="map-kpi map-kpi--accent"><strong>1 440</strong><span>целевых организаций в Витебске (пилот)</span></div>
+        </div>
+
+        <div class="eco-city-grid" id="ecoCityGrid" aria-label="Города и показатели"></div>
+        <p class="map-disclaimer">* Карточки показывают оценочный потенциал по модели проекта (средний чек 240 BYN/год, SOM 3%). Визуализация плотности — демонстрационная, для приоритизации пилота и продаж.</p>
+      </div>
+    </section>
+
     <!-- ================= PROBLEM ================= -->
     <section class="section" id="problem">
       <div class="container">
         <div class="section-head">
-          <span class="kicker">01 / Проблема</span>
+          <span class="kicker">02 / Проблема</span>
           <h2>Экология — это не только про природу.<br>Это про штрафы и бумажную волокиту</h2>
           <p>Малый бизнес обязан вести учёт отходов, но делает это так, словно живёт в 2005 году.</p>
         </div>
@@ -173,7 +226,7 @@
     <section class="section section-tint">
       <div class="container">
         <div class="section-head section-head-left">
-          <span class="kicker">02 / Контекст</span>
+          <span class="kicker">03 / Контекст</span>
           <h2>Как решают сегодня — и почему этого мало</h2>
         </div>
         <div class="compare">
@@ -202,7 +255,7 @@
     <section class="section" id="solution">
       <div class="container">
         <div class="section-head">
-          <span class="kicker">03 / Решение</span>
+          <span class="kicker">04 / Решение</span>
           <h2>ЭкоНорма BY — комплаенс, который делает работу за вас</h2>
           <p>Веб-приложение, созданное под законодательство Беларуси: от классификатора отходов до протокола готовности.</p>
         </div>
@@ -258,7 +311,7 @@
     <section class="section section-tint" id="how">
       <div class="container">
         <div class="section-head">
-          <span class="kicker">04 / Как это работает</span>
+          <span class="kicker">05 / Как это работает</span>
           <h2>От регистрации до готовности — один день</h2>
         </div>
         <ol class="steps">
@@ -399,60 +452,6 @@
             <div><strong>~10 тыс. BYN</strong><span>SOM при 3% за 3 года</span></div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ================= MAP ================= -->
-    <section class="section section-dark" id="eco-map">
-      <div class="container">
-        <div class="section-head section-head-row">
-          <div>
-            <span class="kicker">04 / География спроса</span>
-            <h2>Карта плотности МСБ и ИП по Беларуси</h2>
-            <p>Оценочная 3D-визуализация целевой аудитории: где концентрируются организации и ИП, которым нужен учёт отходов. Акцент — пилотный запуск в Витебске и масштабирование на областные центры.</p>
-          </div>
-          <div class="map-legend" aria-label="Легенда карты">
-            <span class="map-legend__item"><i style="--c:#349460"></i>Базовая плотность</span>
-            <span class="map-legend__item"><i style="--c:#a3d678"></i>Рост спроса</span>
-            <span class="map-legend__item"><i style="--c:#f0ad54"></i>Высокий риск / пром. зона</span>
-            <span class="map-legend__item"><i style="--c:#f5c45e"></i>Пилотный регион</span>
-          </div>
-        </div>
-
-        <div class="map-shell">
-          <div class="map-toolbar">
-            <div class="map-toolbar__left">
-              <span class="map-toolbar__title"><span class="pulse"></span> Плотность целевой аудитории · 3D-гексагоны</span>
-            </div>
-            <div class="map-toolbar__right">
-              <div class="segmented" id="ecoMapMetric" role="group" aria-label="Режим карты">
-                <button type="button" data-metric="relief" class="is-active">3D-рельеф</button>
-                <button type="button" data-metric="dots">Точки</button>
-              </div>
-              <button class="map-icon-btn" id="ecoMapZoomIn" type="button" aria-label="Приблизить">+</button>
-              <button class="map-icon-btn" id="ecoMapZoomOut" type="button" aria-label="Отдалить">−</button>
-              <button class="map-icon-btn" id="ecoMapReset" type="button" aria-label="Сбросить вид">⟲</button>
-            </div>
-          </div>
-          <div class="eco-map-canvas" id="ecoMap">
-            <div class="map-loading">Загружаем карту Беларуси…</div>
-          </div>
-          <div class="map-fallback" id="ecoMapFallback" hidden></div>
-          <div class="map-toolbar map-toolbar--foot">
-            <span class="map-footnote" id="ecoMapDescription">3D-карта плотности целевой аудитории МСБ и ИП по Беларуси.</span>
-            <span class="map-footnote map-footnote--muted">deck.gl · MapLibre · оценочная визуализация на основе Белстат</span>
-          </div>
-        </div>
-
-        <div class="map-kpi-strip">
-          <div class="map-kpi"><strong>135 000</strong><span>организаций МСБ в РБ</span></div>
-          <div class="map-kpi"><strong>204 400</strong><span>ИП в РБ</span></div>
-          <div class="map-kpi"><strong>53 120</strong><span>целевых организаций (SAM-база)</span></div>
-          <div class="map-kpi map-kpi--accent"><strong>1 440</strong><span>целевых организаций в Витебске (пилот)</span></div>
-        </div>
-
-        <div class="eco-city-grid" id="ecoCityGrid" aria-label="Города и показатели"></div>
-        <p class="map-disclaimer">* Карточки показывают оценочный потенциал по модели проекта (средний чек 240 BYN/год, SOM 3%). Визуализация плотности — демонстрационная, для приоритизации пилота и продаж.</p>
       </div>
     </section>
 
@@ -843,12 +842,12 @@
         </div>
         <div class="authors">
           <article class="author-card reveal">
-            <span class="author-avatar">ТГ</span>
-            <div><h3>Токарь Глеб Максимович</h3><p>Автор проекта · Бизнес-модель и исследование</p></div>
+            <img class="author-photo" src="assets/tokar.png" alt="Токарь Глеб Максимович" loading="lazy">
+            <div><h3>Токарь Глеб Максимович</h3><p>CEO · управленец</p></div>
           </article>
           <article class="author-card reveal">
-            <span class="author-avatar">ХД</span>
-            <div><h3>Христич Даниил Андреевич</h3><p>Автор проекта · Каст дев</p></div>
+            <img class="author-photo" src="assets/hristich.png" alt="Христич Даниил Андреевич" loading="lazy">
+            <div><h3>Христич Даниил Андреевич</h3><p>Маркетолог</p></div>
           </article>
         </div>
       </div>
