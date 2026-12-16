@@ -297,8 +297,10 @@
   renderCJM('owner');
 
   /* ---------- Charts (forecast & investment) ---------- */
+  let chartsDone = false;
   function initCharts() {
-    if (typeof Chart === 'undefined') return;
+    if (chartsDone || typeof Chart === 'undefined') return;
+    chartsDone = true;
 
     const growthCtx = document.getElementById('growthChart');
     if (growthCtx) {
@@ -390,9 +392,18 @@
     }
   }
 
-  // Init charts after load (Chart.js is deferred)
-  if (document.readyState === 'complete') initCharts();
-  else window.addEventListener('load', initCharts);
+  // Init charts when visible (so animations play on scroll)
+  function triggerCharts() {
+    const el = document.getElementById('growthChart') || document.getElementById('fundsChart');
+    if (!el) { initCharts(); return; }
+    if (!('IntersectionObserver' in window)) { initCharts(); return; }
+    const o = new IntersectionObserver((entries, obs) => {
+      if (entries.some(e => e.isIntersecting)) { initCharts(); obs.disconnect(); }
+    }, { threshold: 0.2 });
+    o.observe(el);
+  }
+  if (document.readyState === 'complete') triggerCharts();
+  else window.addEventListener('load', triggerCharts);
 
   /* ---------- Roadmap subtle interaction ---------- */
   const phases = Array.from(document.querySelectorAll('.roadmap-phase'));

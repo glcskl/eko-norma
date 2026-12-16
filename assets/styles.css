@@ -903,3 +903,30 @@ ul, ol { padding-left: 0; list-style: none; }
   .author-card--featured { padding:20px; }
   .author-card--featured .author-photo { width:76px; height:76px; }
 }
+/* Team cards (clean) */
+.team-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; margin-top:10px; }
+.team-card { background:#fff; border:1px solid rgba(24,58,42,.1); border-radius:28px; overflow:hidden; box-shadow:0 14px 40px rgba(20,50,35,.06); transition:transform .25s ease, box-shadow .25s ease; }
+.team-card:hover { transform:translateY(-6px); box-shadow:0 24px 56px rgba(20,50,35,.12); }
+.team-card__photo { width:100%; aspect-ratio: 4 / 4.6; background:#e9f1ec; overflow:hidden; }
+.team-card__photo img { width:100%; height:100%; object-fit:cover; object-position:center 18%; display:block; }
+.team-card__body { padding:24px 24px 28px; }
+.team-card__role { display:inline-flex; padding:7px 12px; border-radius:999px; background:#edf6f0; color:var(--green-800); font-size:12px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; margin-bottom:12px; }
+.team-card h3 { margin:0 0 8px; font-size:28px; line-height:1.2; color:var(--ink); }
+.team-card p { margin:0; font-size:16px; line-height:1.75; color:#4a6157; }
+@media (max-width: 800px) { .team-grid { grid-template-columns:1fr; } .team-card__photo { aspect-ratio: 4 / 4.2; } }
+
+/* SWOT v2 */
+.swot2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+.swot2-card { background:#fff; border:1px solid rgba(24,58,42,.1); border-radius:24px; padding:24px; box-shadow:0 10px 30px rgba(20,50,35,.04); }
+.swot2-card__head { display:flex; gap:16px; align-items:flex-start; margin-bottom:18px; }
+.swot2-badge { width:52px; height:52px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:900; flex:0 0 auto; }
+.swot2-card__head h3 { margin:0 0 4px; font-size:24px; color:var(--ink); }
+.swot2-card__head p { margin:0; font-size:14px; color:var(--muted); }
+.swot2-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:12px; }
+.swot2-list li { position:relative; padding-left:18px; font-size:15px; line-height:1.7; color:#3f5a4d; }
+.swot2-list li::before { content:""; position:absolute; left:0; top:.7em; width:8px; height:8px; border-radius:50%; background:currentColor; opacity:.5; }
+.swot2-card--s .swot2-badge { background:#e8f5ee; color:#1f6a4a; } .swot2-card--s { border-top:4px solid #3f8f64; }
+.swot2-card--w .swot2-badge { background:#fff3e8; color:#c96a2b; } .swot2-card--w { border-top:4px solid #e09a5a; }
+.swot2-card--o .swot2-badge { background:#eef7e8; color:#5a8a3a; } .swot2-card--o { border-top:4px solid #8bc06a; }
+.swot2-card--t .swot2-badge { background:#fdeeee; color:#c45555; } .swot2-card--t { border-top:4px solid #e07a7a; }
+@media (max-width: 800px) { .swot2 { grid-template-columns:1fr; } }
