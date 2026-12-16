@@ -14,13 +14,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/styles.css?v=20261216e">
+  <link rel="stylesheet" href="assets/styles.css?v=20261216f">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
   <script src="https://unpkg.com/deck.gl@9.1.14/dist.min.js" defer></script>
-  <script src="assets/map-data.js?v=20261216e" defer></script>
-  <script src="assets/map.js?v=20261216e" defer></script>
-  <script src="assets/app.js?v=20261216e" defer></script>
+  <script src="assets/map-data.js?v=20261216f" defer></script>
+  <script src="assets/map.js?v=20261216f" defer></script>
+  <script src="assets/app.js?v=20261216f" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -170,14 +170,39 @@
           </div>
         </div>
 
-        <div class="map-kpi-strip">
-          <div class="map-kpi"><strong>135 000</strong><span>организаций МСБ в РБ</span></div>
-          <div class="map-kpi"><strong>204 400</strong><span>ИП в РБ</span></div>
-          <div class="map-kpi"><strong>53 120</strong><span>целевых организаций (SAM-база)</span></div>
-          <div class="map-kpi map-kpi--accent"><strong>1 440</strong><span>целевых организаций в Витебске (пилот)</span></div>
+        <div class="belarus-explorer" id="belarusExplorer">
+          <div class="belarus-explorer__map">
+            <div class="belarus-map-wrap">
+              <svg class="belarus-map" viewBox="0 0 620 380" role="img" aria-label="Карта Беларуси с интерактивными городами">
+                <path class="belarus-shape" d="M84 142 L104 118 L140 108 L162 82 L204 74 L236 90 L278 70 L320 78 L352 62 L398 78 L438 68 L474 88 L506 82 L540 102 L548 132 L528 154 L542 180 L522 206 L532 236 L506 258 L484 284 L448 292 L422 316 L386 306 L352 326 L318 310 L286 330 L250 316 L220 300 L190 302 L166 282 L138 286 L118 264 L96 250 L104 220 L78 198 L92 168 Z" />
+                <path class="belarus-line" d="M104 220 Q190 210 260 230 T440 220 M162 82 Q176 160 138 286 M320 78 Q310 180 318 310 M474 88 Q440 180 448 292" />
+                <g id="belarusDots"></g>
+              </svg>
+              <span class="belarus-map__hint">Нажмите на город</span>
+            </div>
+          </div>
+          <div class="belarus-explorer__info" id="belarusInfo">
+            <div class="belarus-info__kpis">
+              <div class="belarus-info__kpi"><strong>135 000</strong><span>организаций МСБ в РБ</span></div>
+              <div class="belarus-info__kpi"><strong>204 400</strong><span>ИП в РБ</span></div>
+              <div class="belarus-info__kpi"><strong>53 120</strong><span>целевых организаций (SAM-база)</span></div>
+              <div class="belarus-info__kpi belarus-info__kpi--accent"><strong>1 440</strong><span>целевых организаций в Витебске (пилот)</span></div>
+            </div>
+            <div class="belarus-info__head">
+              <span class="belarus-info__badge" id="belarusBadge">Пилот</span>
+              <h3 id="belarusCity">Витебск</h3>
+              <p id="belarusRegion">Витебская область</p>
+            </div>
+            <div class="belarus-info__metrics">
+              <div><strong id="belarusTargets">1 440</strong><span>целевых организаций</span></div>
+              <div><strong id="belarusSam">345 600 BYN</strong><span>SAM / год</span></div>
+              <div><strong id="belarusSom">43 · 10 320 BYN</strong><span>SOM 3% (клиенты · выручка)</span></div>
+            </div>
+            <div class="belarus-info__note">Оценка по модели проекта: средний чек 240 BYN/год, SOM — 3% от SAM.</div>
+          </div>
         </div>
+        <div class="belarus-city-list" id="belarusCityList" aria-label="Список городов"></div>
 
-        <div class="eco-city-grid" id="ecoCityGrid" aria-label="Города и показатели"></div>
         <p class="map-disclaimer">* Карточки показывают оценочный потенциал по модели проекта (средний чек 240 BYN/год, SOM 3%). Визуализация плотности — демонстрационная, для приоритизации пилота и продаж.</p>
       </div>
     </section>

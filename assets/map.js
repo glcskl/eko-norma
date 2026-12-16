@@ -253,69 +253,68 @@
     return { html: `<b style="font-size:13px">${o.name}</b>${o.pilot ? ' <span style="color:#f5c45e">(пилот)</span>' : ''}<br><span style="opacity:.75">${o.region}</span><br>МСБ (оценка): <b>${fmt(o.msb)}</b> · ИП: <b>${fmt(o.ip)}</b><br>Целевые с отходами: <b>${fmt(o.target)}</b><br>SAM: <b>${fmtMoney(sam)}</b> / год<br>SOM (3%): <b>${somClients}</b> клиентов · <b>${fmtMoney(som)}</b>`, style };
   }
 
+  const MAP_DOTS = {
+    minsk:[288,190], vitebsk:[405,92], gomel:[432,286], brest:[126,258],
+    grodno:[190,150], mogilev:[462,205], orsha:[420,140], polotsk:[360,70],
+    novopolotsk:[344,82], bobruisk:[370,240], baranovichi:[200,246], pinsk:[170,300],
+    lida:[210,190], soligorsk:[282,250], mozyr:[388,292], borisov:[310,165],
+    molodechno:[255,150], svetlogorsk:[414,260]
+  };
+  const fmtNum = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   function renderCards(focusCb) {
-    const grid = $('#ecoCityGrid');
-    if (!grid) return;
-    const max = Math.max(...DATA.cities.map(c => c.target));
+    const root = document.getElementById('belarusExplorer');
+    if (!root) return;
+    const dots = document.getElementById('belarusDots');
+    const list = document.getElementById('belarusCityList');
     const sorted = DATA.cities.slice().sort((a, b) => b.target - a.target);
-    let showAll = false;
-    let activeFilter = 'all';
+    const money = (n) => n >= 1000000 ? `${(n/1000000).toFixed(2)} млн BYN` : `${fmtNum(n)} BYN`;
+    const somText = (c) => {
+      const clients = Math.round(c.target * DATA.meta.somRate);
+      return `${clients} · ${money(clients * DATA.meta.avgCheck)}`;
+    };
+    const tag = (c) => c.pilot ? 'Пилот' : c.risk === 'high' ? 'Высокий спрос' : c.risk === 'amber' ? 'Пром. зона' : c.risk === 'medium' ? 'Стабильный' : 'Рост';
 
-    const getTag = (c) => c.pilot ? 'Пилот' : (c.risk === 'high' ? 'Высокий спрос' : c.risk === 'amber' ? 'Пром. зона' : 'Рост');
-    const isVisible = (c) => {
-      const regional = c.target >= 1000;
-      return activeFilter === 'all' || (activeFilter === 'regional' && regional) || (activeFilter === 'district' && !regional) || (activeFilter === 'pilot' && !!c.pilot);
+    const renderList = () => {
+      if (!list) return;
+      list.innerHTML = `<div class="belarus-chip-list">${sorted.map(c => `<button class="belarus-chip ${c.pilot?'is-pilot':''}" data-city-id="${c.id}" type="button"><span class="belarus-chip__name">${c.name}</span><span class="belarus-chip__val">${fmt(c.target)}</span></button>`).join('')}</div>`;
+      $$('.belarus-chip', list).forEach(b => b.addEventListener('click', () => select(b.dataset.cityId)));
     };
 
-    const render = () => {
-      const list = showAll ? sorted : sorted.slice(0, 8);
-      const visible = list.filter(isVisible);
-      grid.innerHTML = `
-        <div class="city-filters" role="group" aria-label="Фильтр городов">
-          <button class="city-filter ${activeFilter==='all'?'is-active':''}" data-filter="all" type="button">Все городы</button>
-          <button class="city-filter ${activeFilter==='regional'?'is-active':''}" data-filter="regional" type="button">Областные центры</button>
-          <button class="city-filter ${activeFilter==='district'?'is-active':''}" data-filter="district" type="button">Районные</button>
-          <button class="city-filter ${activeFilter==='pilot'?'is-active':''}" data-filter="pilot" type="button">Пилот · Витебск</button>
-        </div>
-        <div class="city-cards" aria-label="Рейтинг городов по потенциалу">
-          ${visible.map(c => {
-            const sam = c.target * DATA.meta.avgCheck;
-            const somClients = Math.round(c.target * DATA.meta.somRate);
-            const som = somClients * DATA.meta.avgCheck;
-            const pct = Math.max(6, (c.target / max) * 100);
-            return `<button class="city-tile ${c.pilot?'is-pilot':''}" data-city-id="${c.id}" type="button">
-              <div class="city-tile__top">
-                <span class="city-tile__rank">${sorted.indexOf(c)+1}</span>
-                <span class="city-tile__tag">${getTag(c)}</span>
-              </div>
-              <h3 class="city-tile__name">${c.name}</h3>
-              <span class="city-tile__region">${c.region}</span>
-              <div class="city-tile__bar"><i style="width:${pct.toFixed(1)}%"></i></div>
-              <div class="city-tile__metrics">
-                <div><strong>${fmt(c.target)}</strong><span>целей</span></div>
-                <div><strong>${fmtMoney(sam)}</strong><span>SAM/год</span></div>
-                <div><strong>${somClients} · ${fmtMoney(som)}</strong><span>SOM 3%</span></div>
-              </div>
-            </button>`;
-          }).join('') || '<div class="city-empty">Нет городов по этому фильтру.</div>'}
-        </div>
-        <button class="eco-city-more" id="ecoCityMore" type="button">${showAll ? 'Свернуть список' : `Показать все ${sorted.length} городов`}</button>`;
+    const select = (id) => {
+      const c = DATA.cities.find(x => x.id === id);
+      if (!c) return;
+      $$('.belarus-dot', dots).forEach(d => d.classList.toggle('is-active', d.dataset.cityId === id));
+      $$('.belarus-chip', list).forEach(b => b.classList.toggle('is-active', b.dataset.cityId === id));
+      if (!$('#belarusCity')) return;
+      $('#belarusCity').textContent = c.name;
+      $('#belarusRegion').textContent = c.region;
+      $('#belarusBadge').textContent = tag(c);
+      $('#belarusBadge').className = 'belarus-info__badge ' + (c.pilot ? 'is-pilot' : c.risk === 'high' ? 'is-high' : 'is-normal');
+      $('#belarusTargets').textContent = fmt(c.target);
+      $('#belarusSam').textContent = money(c.target * DATA.meta.avgCheck);
+      $('#belarusSom').textContent = somText(c);
+      if (focusCb) focusCb(c);
+    };
 
-      $$('.city-filter', grid).forEach(b => b.addEventListener('click', () => { activeFilter = b.dataset.filter; render(); }));
-      $$('.city-tile', grid).forEach(btn => {
-        btn.addEventListener('click', () => {
-          const city = DATA.cities.find(c => c.id === btn.dataset.cityId);
-          $$('.city-tile', grid).forEach(b => b.classList.toggle('is-active', b === btn));
-          if (city && focusCb) focusCb(city);
-        });
+    if (dots) {
+      dots.innerHTML = sorted.map(c => {
+        const pos = MAP_DOTS[c.id] || [300,180];
+        const r = c.pilot ? 10 : c.target >= 1000 ? 8 : 5;
+        return `<g class="belarus-dot ${c.pilot?'is-pilot':''}" data-city-id="${c.id}" transform="translate(${pos[0]},${pos[1]})" tabindex="0" role="button" aria-label="${c.name}">
+          <circle class="belarus-dot__halo" r="${r+8}"></circle>
+          <circle class="belarus-dot__core" r="${r}"></circle>
+          <text class="belarus-dot__label" x="${r+10}" y="4">${c.name}</text>
+        </g>`;
+      }).join('');
+      $$('.belarus-dot', dots).forEach(d => {
+        d.addEventListener('click', () => select(d.dataset.cityId));
+        d.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(d.dataset.cityId); } });
       });
-      const more = $('#ecoCityMore');
-      if (more) more.addEventListener('click', () => { showAll = !showAll; render(); });
-    };
-    render();
+    }
+    renderList();
+    const pilot = DATA.cities.find(c => c.pilot) || sorted[0];
+    select(pilot.id);
   }
-
-
 
   function init() {
     const canvas = $('#ecoMap');

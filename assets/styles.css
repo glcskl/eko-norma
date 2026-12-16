@@ -1151,3 +1151,45 @@ ul, ol { padding-left: 0; list-style: none; }
 .city-empty { grid-column:1/-1; padding:30px; text-align:center; color:rgba(232,243,236,.7); }
 @media (max-width: 980px) { .city-cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width: 640px) { .city-cards { grid-template-columns:1fr; } .city-tile__metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } .city-tile__metrics div:last-child{grid-column:1/-1;} }
+/* Belarus explorer: one map + one info panel */
+.belarus-explorer { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:24px; margin:22px 0 18px; }
+.belarus-explorer__map { padding:18px; border-radius:28px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.09); }
+.belarus-map-wrap { position:relative; }
+.belarus-map { width:100%; height:auto; display:block; }
+.belarus-shape { fill:#1e5b40; stroke:#4f8f68; stroke-width:2; }
+.belarus-line { fill:none; stroke:rgba(255,255,255,.16); stroke-width:1.5; }
+.belarus-map__hint { position:absolute; right:8px; bottom:4px; font-size:11px; color:rgba(232,243,236,.45); }
+.belarus-dot { cursor:pointer; }
+.belarus-dot__halo { fill:rgba(163,214,120,.14); transition:fill .2s; }
+.belarus-dot__core { fill:#a3d678; stroke:#fff; stroke-width:1.5; transition:transform .2s, fill .2s; }
+.belarus-dot__label { font-size:11px; fill:rgba(244,251,247,.82); font-weight:700; paint-order:stroke; stroke:#17452f; stroke-width:3px; stroke-linejoin:round; }
+.belarus-dot:hover .belarus-dot__core, .belarus-dot.is-active .belarus-dot__core { fill:#f5d68a; transform:scale(1.25); }
+.belarus-dot.is-pilot .belarus-dot__core { fill:#f5b942; }
+.belarus-dot.is-active .belarus-dot__halo { fill:rgba(245,214,138,.3); }
+.belarus-dot:focus { outline:none; }
+.belarus-dot:focus .belarus-dot__core { stroke:#fff; stroke-width:3; }
+.belarus-explorer__info { padding:26px; border-radius:28px; background:#fff; color:var(--ink); border:1px solid rgba(24,58,42,.1); box-shadow:0 14px 40px rgba(20,50,35,.06); }
+.belarus-info__kpis { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-bottom:24px; }
+.belarus-info__kpi { padding:12px 14px; border-radius:14px; background:#f5f9f6; }
+.belarus-info__kpi strong { display:block; font-size:19px; color:var(--forest); }
+.belarus-info__kpi span { display:block; font-size:11px; color:#65796f; line-height:1.4; }
+.belarus-info__kpi--accent { background:#fff6e6; }
+.belarus-info__kpi--accent strong { color:#a86b16; }
+.belarus-info__head { border-top:1px solid rgba(24,58,42,.08); padding-top:20px; }
+.belarus-info__badge { display:inline-block; padding:6px 10px; border-radius:999px; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; background:#e8f5ee; color:#1f6a4a; }
+.belarus-info__badge.is-pilot{background:#fff1d6;color:#a86b16;} .belarus-info__badge.is-high{background:#e8f5ee;color:#1f6a4a;}
+.belarus-info__head h3 { margin:10px 0 2px; font-size:32px; }
+.belarus-info__head p { margin:0; color:#61776a; font-size:14px; }
+.belarus-info__metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:22px 0 16px; }
+.belarus-info__metrics div { padding:16px 10px; background:#f7faf8; border-radius:16px; }
+.belarus-info__metrics strong { display:block; font-size:18px; color:#1f3a2f; margin-bottom:5px; }
+.belarus-info__metrics span { font-size:11px; color:#65796f; }
+.belarus-info__note { font-size:12px; color:#7a8c82; line-height:1.6; }
+.belarus-chip-list { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+.belarus-chip { display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.05); color:rgba(232,243,236,.8); font:inherit; font-size:12px; cursor:pointer; }
+.belarus-chip:hover { background:rgba(255,255,255,.1); color:#fff; }
+.belarus-chip.is-active { background:#a3d678; color:#163f2f; border-color:#a3d678; }
+.belarus-chip.is-pilot { border-color:rgba(245,196,94,.4); }
+.belarus-chip__val { opacity:.6; font-size:11px; }
+@media (max-width: 980px) { .belarus-explorer { grid-template-columns:1fr; } }
+@media (max-width: 640px) { .belarus-explorer__info{padding:20px;} .belarus-info__head h3{font-size:26px;} .belarus-info__metrics{grid-template-columns:1fr;} .belarus-info__kpis{grid-template-columns:1fr 1fr;} .belarus-dot__label{display:none;} }
