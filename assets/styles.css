@@ -845,3 +845,34 @@ ul, ol { padding-left: 0; list-style: none; }
   .cjm-grid { grid-template-columns:1fr; }
   .cjm-stage h3 { min-height:auto; }
 }
+
+/* ---------- CJM teaser / page hero ---------- */
+.page-hero { padding: 56px 0 10px; background: linear-gradient(180deg, #f3f8f4 0%, #eef5f0 100%); }
+.page-hero h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.08; margin: 10px 0 14px; color: var(--ink); letter-spacing: -.02em; }
+.page-hero__lead { max-width: 700px; font-size: 18px; line-height: 1.75; color: #496156; margin: 0; }
+.cjm-teaser { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:12px; margin-top:8px; }
+.cjm-teaser-step { background:#fff; border:1px solid rgba(24,58,42,.1); border-radius:18px; padding:20px 14px; text-align:center; cursor:pointer; font:inherit; transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+.cjm-teaser-step:hover { transform:translateY(-5px); box-shadow:0 18px 40px rgba(20,50,35,.1); border-color:rgba(31,106,74,.28); }
+.cjm-teaser-step__n { width:40px; height:40px; margin:0 auto 12px; border-radius:12px; background:#edf6f0; color:var(--green-800); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16px; }
+.cjm-teaser-step__n.is-accent { background:#1f6a4a; color:#fff; }
+.cjm-teaser-step strong { display:block; font-size:14px; color:var(--ink); margin-bottom:4px; }
+.cjm-teaser-step small { display:block; font-size:12px; color:var(--muted); line-height:1.4; }
+.cjm-teaser-personas { display:flex; gap:12px; flex-wrap:wrap; margin-top:20px; }
+.persona-chip { display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border-radius:999px; background:#fff; border:1px solid rgba(24,58,42,.1); color:var(--ink); font-size:14px; font-weight:700; text-decoration:none; transition:all .2s ease; }
+.persona-chip:hover { border-color:rgba(31,106,74,.3); background:#f6faf7; transform:translateY(-2px); }
+.persona-chip span { font-size:18px; line-height:1; }
+.eco-city-more { grid-column:1/-1; padding:14px 18px; border-radius:14px; border:1px dashed rgba(255,255,255,.25); background:rgba(255,255,255,.04); color:#e8f3ec; font:inherit; font-size:14px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; }
+.eco-city-more:hover { background:rgba(255,255,255,.09); }
+
+/* Animated reveal for bars */
+.js .funnel-bar i, .js .segment-bar i, .js .market-grid .bar i { transform-origin:left; transform:scaleX(0); transition:transform .9s cubic-bezier(.22,1,.36,1); }
+.revealed .funnel-bar i, .revealed .segment-bar i, .revealed .bar i { transform:scaleX(1); }
+.eco-city-card__bar i { transition: width .6s ease; }
+
+/* Make map cards denser */
+.eco-city-card__foot { font-size:10px; gap:2px; }
+.eco-city-card__metrics { gap:6px 10px; margin-bottom:8px; }
+.eco-city-card__top { margin-bottom:8px; }
+
+@media (max-width: 980px) { .cjm-teaser { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+@media (max-width: 600px) { .cjm-teaser { grid-template-columns:repeat(2,minmax(0,1fr)); } .cjm-teaser-step { padding:16px 10px; } }

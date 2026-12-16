@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c2a22">
+  <title>CJM — ЭкоНорма BY</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="ЭкоНорма BY — на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" role="img" aria-label="ЭкоНорма BY"><rect x="2" y="2" width="60" height="60" rx="18" fill="#17452f"/><path d="M46 17c-16 0-26 9-26 22 0 6 4 10 10 10 13 0 22-11 22-27 0-3-2-5-6-5z" fill="#bcdf97"/><path d="M13 51c5-15 14-24 30-29" fill="none" stroke="#17452f" stroke-width="3" stroke-linecap="round"/><path d="M26 45c3-7 9-13 17-17" fill="none" stroke="#17452f" stroke-width="2.4" stroke-linecap="round" opacity=".55"/><circle cx="49" cy="16" r="3" fill="#7fb069"/></svg>
+        </span>
+        <span class="brand-name">ЭкоНорма<span class="brand-suffix">BY</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <a href="index.html#eco-map">Карта</a>
+        <a href="index.html#roadmap">Roadmap</a>
+        <a href="index.html#forecast">Прогноз</a>
+        <a href="index.html#investment">Инвестиции</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-sm btn-ghost" href="index.html">На главную</a>
+        <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <a class="back-link" href="index.html">← На главную</a>
+        <span class="kicker">CJM / Карта пути клиента</span>
+        <h1>Путь клиента в ЭкоНорма BY</h1>
+        <p class="page-hero__lead">Выберите роль — и посмотрите, как клиент проходит путь от риска штрафа до спокойной проверки и продления подписки.</p>
+      </div>
+    </section>
+
+    <section class="section section-tint" style="padding-top:32px;">
+      <div class="container">
+        <div class="cjm-controls" role="tablist" aria-label="Роль клиента">
+          <button class="cjm-tab is-active" type="button" role="tab" aria-selected="true" data-persona="owner">Владелец МСБ</button>
+          <button class="cjm-tab" type="button" role="tab" aria-selected="false" data-persona="accountant">Главный бухгалтер</button>
+          <button class="cjm-tab" type="button" role="tab" aria-selected="false" data-persona="eco">Ответственный / эколог</button>
+        </div>
+        <div class="cjm-persona-note" id="cjmPersonaNote"></div>
+        <div class="cjm-grid" id="cjmGrid"></div>
+        <div class="cjm-legend">
+          <span><i class="cjm-dot cjm-dot--pain"></i> Боль / риск</span>
+          <span><i class="cjm-dot cjm-dot--action"></i> Действие</span>
+          <span><i class="cjm-dot cjm-dot--solution"></i> Решение ЭкоНорма BY</span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>ЭкоНорма BY · CJM</p>
+      <div class="footer-links"><a href="index.html">Главная</a><a href="reshenie.html">Решение задания</a></div>
+    </div>
+  </footer>
+</body>
+</html>

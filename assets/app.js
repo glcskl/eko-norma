@@ -401,3 +401,19 @@
       phases.forEach(p => p.classList.toggle('is-active', p === phase));
     });
   });
+
+  /* ---------- Teaser clicks ---------- */
+  document.querySelectorAll('[data-go]').forEach(el => {
+    el.addEventListener('click', () => { window.location.href = el.getAttribute('data-go'); });
+  });
+
+  /* ---------- Animate bars on reveal ---------- */
+  const barContainers = document.querySelectorAll('.funnel, .segment-list, .invest-outcome, .market-grid');
+  if ('IntersectionObserver' in window && barContainers.length) {
+    const bo = new IntersectionObserver((entries, obs) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); obs.unobserve(e.target); } });
+    }, { threshold: 0.2 });
+    barContainers.forEach(el => bo.observe(el));
+  } else {
+    barContainers.forEach(el => el.classList.add('revealed'));
+  }
