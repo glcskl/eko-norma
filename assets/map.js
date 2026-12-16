@@ -254,11 +254,11 @@
   }
 
   const MAP_DOTS = {
-    minsk:[288,190], vitebsk:[405,92], gomel:[432,286], brest:[126,258],
-    grodno:[190,150], mogilev:[462,205], orsha:[420,140], polotsk:[360,70],
-    novopolotsk:[344,82], bobruisk:[370,240], baranovichi:[200,246], pinsk:[170,300],
-    lida:[210,190], soligorsk:[282,250], mozyr:[388,292], borisov:[310,165],
-    molodechno:[255,150], svetlogorsk:[414,260]
+    minsk:[286.2,177.3], vitebsk:[450.2,97.4], gomel:[497.9,268.2], brest:[49.2,289.0],
+    grodno:[54.1,191.6], mogilev:[458.1,177.5], orsha:[463.9,139.5], polotsk:[362.2,79.0],
+    novopolotsk:[350.7,76.2], bobruisk:[389.2,224.6], baranovichi:[190.5,224.9], pinsk:[195.5,287.5],
+    lida:[146.4,178.1], soligorsk:[285.1,246.2], mozyr:[390.7,292.0], borisov:[344.8,157.0],
+    molodechno:[242.5,151.5], svetlogorsk:[421.3,255.9]
   };
   const fmtNum = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   function renderCards(focusCb) {
