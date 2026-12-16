@@ -14,13 +14,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/styles.css?v=20261216j">
+  <link rel="stylesheet" href="assets/styles.css?v=20261216k">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
   <script src="https://unpkg.com/deck.gl@9.1.14/dist.min.js" defer></script>
-  <script src="assets/map-data.js?v=20261216j" defer></script>
-  <script src="assets/map.js?v=20261216j" defer></script>
-  <script src="assets/app.js?v=20261216j" defer></script>
+  <script src="assets/map-data.js?v=20261216k" defer></script>
+  <script src="assets/map.js?v=20261216k" defer></script>
+  <script src="assets/app.js?v=20261216k" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -254,57 +254,24 @@
           <span class="kicker">03 / Контекст</span>
           <h2>Как решают сегодня — и почему этого мало</h2>
         </div>
-        <div class="compare-x" id="compareCards">
-          <article class="compare-pair reveal">
-            <div class="compare-pair__now">
-              <span class="compare-pair__num">01</span>
-              <div class="compare-pair__icon">📁</div>
-              <h3>Бумажные журналы и Excel</h3>
-              <p>Заполняются вручную, часто уже после того, как проверка объявлена.</p>
-            </div>
-            <div class="compare-pair__arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              <span>почему не идеально</span>
-            </div>
-            <div class="compare-pair__bad">
-              <span class="compare-pair__sign">!</span>
-              <h4>Нет локализации под РБ</h4>
-              <p>Формы ПОД-9/ПОД-10, классификатор и постановление № 31 приходится подгонять вручную.</p>
-            </div>
+        <div class="context-grid">
+          <article class="context-card">
+            <div class="context-card__top"><span class="context-card__num">01</span><span class="context-card__emoji">📁</span></div>
+            <h3>Бумажные журналы и Excel</h3>
+            <p>Заполняются вручную, часто уже после проверки.</p>
+            <div class="context-card__why"><span>Почему не идеально</span><b>Нет локализации под РБ</b><p>ПОД-9/10, классификатор и № 31 подгоняются вручную.</p></div>
           </article>
-          <article class="compare-pair reveal">
-            <div class="compare-pair__now">
-              <span class="compare-pair__num">02</span>
-              <div class="compare-pair__icon">💻</div>
-              <h3>Российские экологические ERP</h3>
-              <p>Мощные, но дорогие: валютные платежи и ручная адаптация под формы РБ.</p>
-            </div>
-            <div class="compare-pair__arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              <span>почему не идеально</span>
-            </div>
-            <div class="compare-pair__bad">
-              <span class="compare-pair__sign">!</span>
-              <h4>Сложности с оплатой</h4>
-              <p>Юрлицам проще платить в BYN местному разработчику и получать закрывающие документы.</p>
-            </div>
+          <article class="context-card">
+            <div class="context-card__top"><span class="context-card__num">02</span><span class="context-card__emoji">💻</span></div>
+            <h3>Российские экологические ERP</h3>
+            <p>Мощные, но дорогие и с валютными платежами.</p>
+            <div class="context-card__why"><span>Почему не идеально</span><b>Сложности с оплатой</b><p>Юрлицам проще платить в BYN и получать закрывающие документы.</p></div>
           </article>
-          <article class="compare-pair reveal">
-            <div class="compare-pair__now">
-              <span class="compare-pair__num">03</span>
-              <div class="compare-pair__icon">👥</div>
-              <h3>Внешние консультанты</h3>
-              <p>Разовая помощь по высокой цене, не решающая ежедневный учёт.</p>
-            </div>
-            <div class="compare-pair__arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              <span>почему не идеально</span>
-            </div>
-            <div class="compare-pair__bad">
-              <span class="compare-pair__sign">!</span>
-              <h4>Высокий порог входа</h4>
-              <p>ERP за тысячи долларов и с внедрением — неподъёмна для кофейни или мастерской.</p>
-            </div>
+          <article class="context-card">
+            <div class="context-card__top"><span class="context-card__num">03</span><span class="context-card__emoji">👥</span></div>
+            <h3>Внешние консультанты</h3>
+            <p>Разовая помощь, не решающая ежедневный учёт.</p>
+            <div class="context-card__why"><span>Почему не идеально</span><b>Высокий порог входа</b><p>ERP за тысячи долларов и с внедрением — неподъёмна для мастерской.</p></div>
           </article>
         </div>
       </div>
@@ -908,7 +875,7 @@
         <div class="team-grid">
           <article class="team-card reveal">
             <div class="team-card__photo">
-              <img src="assets/tokar.png?v=20261216j" alt="Токарь Глеб Максимович" loading="lazy">
+              <img src="assets/tokar.png?v=20261216k" alt="Токарь Глеб Максимович" loading="lazy">
             </div>
             <div class="team-card__body">
               <span class="team-card__role">CEO · управленец</span>
@@ -918,7 +885,7 @@
           </article>
           <article class="team-card reveal">
             <div class="team-card__photo">
-              <img src="assets/hristich.png?v=20261216j" alt="Христич Даниил Андреевич" loading="lazy">
+              <img src="assets/hristich.png?v=20261216k" alt="Христич Даниил Андреевич" loading="lazy">
             </div>
             <div class="team-card__body">
               <span class="team-card__role">Маркетолог</span>
